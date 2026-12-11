@@ -1,0 +1,201 @@
+/* Built-in print stylesheet for antigravity-export.
+   Start from this file (--dump-css) and pass your copy with --css. */
+
+@page {
+  size: A4;
+  margin: 16mm 14mm 18mm 14mm;
+}
+
+html {
+  font-size: 10pt;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  color: #1a202c;
+  margin: 0;
+  hyphens: auto;
+}
+
+/* ---------- Headings ---------- */
+
+h1, h2, h3, h4 {
+  color: #0b3d6b;
+  line-height: 1.25;
+  break-after: avoid-page;
+}
+
+h1 {
+  font-size: 19pt;
+  border-bottom: 2.5pt solid #0b3d6b;
+  padding-bottom: 4pt;
+  margin: 0 0 10pt 0;
+  break-before: page;          /* every major section starts on a fresh page */
+}
+
+h1:first-of-type {
+  break-before: auto;          /* ...except the document title */
+}
+
+h2 {
+  font-size: 13.5pt;
+  margin: 16pt 0 6pt;
+  border-bottom: 0.75pt solid #b9c6d3;
+  padding-bottom: 2pt;
+}
+
+h3 {
+  font-size: 11.5pt;
+  margin: 12pt 0 4pt;
+  color: #14548f;
+}
+
+h4 {
+  font-size: 10.5pt;
+  margin: 10pt 0 4pt;
+}
+
+/* ---------- Blockquote (title banner) ---------- */
+
+blockquote {
+  margin: 8pt 0 14pt;
+  padding: 6pt 10pt;
+  background: #eef4fa;
+  border-left: 3pt solid #0b3d6b;
+  border-radius: 3pt;
+  font-size: 9.5pt;
+  color: #2c3e50;
+}
+
+blockquote p { margin: 2pt 0; }
+
+/* ---------- Tables ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  margin: 8pt 0 12pt;
+}
+
+th, td {
+  border: 0.5pt solid #c3ceda;
+  padding: 3.5pt 5pt;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+th {
+  background: #0b3d6b;
+  color: #fff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) { background: #f4f7fa; }
+tr { break-inside: avoid; }
+
+/* ---------- Code ---------- */
+
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 87%;
+  background: #eef1f5;
+  padding: 0.5pt 3pt;
+  border-radius: 2.5pt;
+  overflow-wrap: break-word;
+}
+
+pre {
+  background: #f6f8fa;
+  border: 0.5pt solid #d6dee7;
+  border-radius: 4pt;
+  padding: 7pt 9pt;
+  font-size: 8pt;
+  line-height: 1.45;
+  break-inside: avoid-page;    /* keep short blocks intact */
+  overflow-x: hidden;
+  white-space: pre-wrap;       /* long lines wrap instead of clipping */
+  overflow-wrap: break-word;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 100%;
+}
+
+/* Skylighting (pandoc) token colors — calm, print-friendly palette */
+code span.kw { color: #a626a4; font-weight: 600; }   /* keywords      */
+code span.dt { color: #0b6e3f; }                    /* data types    */
+code span.dv, code span.cn { color: #b35400; }      /* numbers/const */
+code span.st { color: #14501f; }                    /* strings       */
+code span.co { color: #6b7683; font-style: italic; }/* comments      */
+code span.fu { color: #1a4f9c; }                    /* functions     */
+code span.at { color: #7a4a00; }                    /* attributes    */
+code span.op { color: #444; }
+code span.er { color: #c0392b; font-weight: 600; }
+
+/* ---------- Lists ---------- */
+
+ul, ol { margin: 4pt 0 8pt; padding-left: 18pt; }
+li { margin: 2pt 0; }
+li > p { margin: 2pt 0; }
+
+/* ---------- Horizontal rules & misc ---------- */
+
+hr {
+  border: none;
+  border-top: 0.75pt solid #b9c6d3;
+  margin: 14pt 0;
+}
+
+a { color: #14548f; text-decoration: none; }
+
+strong { color: #0b2e4f; }
+
+/* ---------- Table of contents ---------- */
+
+#TOC {
+  break-after: page;
+  font-size: 9.5pt;
+}
+
+#TOC ul { list-style: none; padding-left: 12pt; }
+#TOC > ul { padding-left: 0; }
+#TOC li { margin: 2.5pt 0; }
+
+#TOC a {
+  color: #1a202c;
+  text-decoration: none;
+  display: block;
+}
+
+/* Top-level entries stand out slightly */
+#TOC > ul > li > a {
+  font-weight: 600;
+  color: #0b3d6b;
+  margin-top: 5pt;
+}
+
+#TOC ul ul { font-size: 9pt; color: #444; }
+#TOC ul ul a { font-weight: 400; color: #333; }
+
+/* Dotted leader + page number for each entry */
+#TOC a::after {
+  content: leader('.') " " target-counter(attr(href url), page);
+  font-weight: 400;
+  color: #555;
+}
+
+#TOC::before {
+  content: "Contents";
+  display: block;
+  font-size: 13.5pt;
+  font-weight: 700;
+  color: #0b3d6b;
+  border-bottom: 0.75pt solid #b9c6d3;
+  padding-bottom: 2pt;
+  margin-bottom: 6pt;
+}

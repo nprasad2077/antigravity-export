@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antigravity-export"
+version = "0.1.0"
+description = "Export Markdown documents to print-ready, validated PDFs (Pandoc + headless Chromium)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["markdown", "pdf", "pandoc", "chromium", "export"]
+
+[project.scripts]
+antigravity-export = "antigravity_export.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["antigravity_export*"]
+
+[tool.setuptools.package-data]
+antigravity_export = ["styles/*.css"]

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run antigravity-export straight from the repository, without installing it.
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+exec python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); from antigravity_export.cli import main; sys.exit(main(sys.argv[2:]))' "$DIR" "$@"
